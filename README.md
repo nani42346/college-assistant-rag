@@ -48,7 +48,7 @@ all wrapped in a red & black **Streamlit** web app.
 
 ## Setup
 ```bash
-git clone https://github.com/<your-username>/college-assistant-rag.git
+git clone https://github.com/nani42346/college-assistant-rag.git
 cd college-assistant-rag
 python -m venv venv
 venv\Scripts\activate          # Windows  (macOS/Linux: source venv/bin/activate)
