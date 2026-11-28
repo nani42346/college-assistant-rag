@@ -1,5 +1,9 @@
 # 🎓 CampusMind — College Assistant (RAG)
 
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://campusmind-college-assistant.streamlit.app/)
+
+**🔗 Try it live:** https://campusmind-college-assistant.streamlit.app/
+
 An AI college assistant that answers questions about college regulations using
 **Retrieval-Augmented Generation**. It reads PDFs, finds the most relevant passages
 with **FAISS**, and generates grounded, cited answers with **Google Gemini** —
