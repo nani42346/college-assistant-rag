@@ -17,10 +17,13 @@ BASE_DIR = Path(__file__).parent
 DEFAULT_PDF = BASE_DIR / "College_Regulations_and_Student_Data.pdf"
 load_dotenv(BASE_DIR / ".env")
 
+# Every question here is answerable from the default regulations PDF.
 SUGGESTED_QUESTIONS = [
     ("event_available", "What is the minimum attendance required?"),
-    ("gavel", "What are the rules for exams and malpractice?"),
-    ("grade", "How is the grading system calculated?"),
+    ("quiz", "What is the examination policy?"),
+    ("school", "What are the credit requirements for a degree?"),
+    ("person_alert", "Which students have attendance below 75%?"),
+    ("confirmation_number", "Who is eligible to get a hall ticket?"),
     ("summarize", "Summarize the key regulations for students."),
 ]
 
@@ -234,6 +237,11 @@ h1,h2,h3,h4{color:var(--ink);}
   background:linear-gradient(135deg,var(--o1),var(--amber)); animation:bob 5s ease-in-out infinite;}
 .empty .big .material-symbols-rounded{font-size:3rem;}
 .empty h3{margin:0;} .empty p{color:var(--muted);}
+.chips-label{font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:.4rem 0 -.3rem;}
+.st-key-sugg_chips .stButton>button{padding:.4rem .8rem !important; border-radius:999px !important; border-width:1px !important;
+  font-size:.85rem !important; font-weight:500 !important; box-shadow:none !important;}
+.st-key-sugg_chips .stButton>button:hover{transform:translateY(-2px) !important;}
+.st-key-sugg_chips .stButton>button p{font-size:.85rem !important;}
 
 /* ---------- Documents ---------- */
 .doc{display:flex; align-items:center; gap:1rem; background:var(--card); border:2px solid var(--y2); border-radius:18px;
@@ -445,7 +453,11 @@ def page_chat(store):
         st.warning("Add your Gemini API key in **Settings**.", icon=":material/key:")
         return
 
-    if not ss.messages:
+    # Questions already asked (or being asked right now) drop out of the suggestions.
+    asked = {m["content"] for m in ss.messages if m["role"] == "user"} | {ss.pending}
+    remaining = [(ic, q) for ic, q in SUGGESTED_QUESTIONS if q not in asked]
+
+    if not ss.messages and not ss.pending:
         st.markdown(f'<div class="empty"><div class="big">{icon("waving_hand")}</div>'
                     f'<h3>Hi! What would you like to know?</h3>'
                     f'<p>Pick a question below or type your own.</p></div>', unsafe_allow_html=True)
@@ -458,11 +470,23 @@ def page_chat(store):
         c1, c2, _ = st.columns([1, 1, 4])
         if c1.button("Clear chat", icon=":material/delete:", use_container_width=True):
             ss.messages = []
+            ss.pending = None
             st.rerun()
         transcript = "\n\n".join(f"**{m['role'].capitalize()}:** {m['content']}" for m in ss.messages)
         c2.download_button("Export", transcript, icon=":material/download:",
                            file_name=f"chat_{datetime.now():%Y%m%d_%H%M}.md",
-                           mime="text/markdown", use_container_width=True)
+                           mime="text/markdown", use_container_width=True,
+                           disabled=not ss.messages)
+        # Keep the remaining suggestions pinned at the top of the conversation.
+        if remaining:
+            with st.container(key="sugg_chips"):
+                st.markdown('<div class="chips-label">Try asking</div>', unsafe_allow_html=True)
+                cols = st.columns(3)
+                for i, (ic, q) in enumerate(remaining):
+                    if cols[i % 3].button(q, icon=f":material/{ic}:", key=f"chip_{q}",
+                                          use_container_width=True):
+                        ss.pending = q
+                        st.rerun()
 
     for m in ss.messages:
         with st.chat_message(m["role"], avatar=":material/person:" if m["role"] == "user" else ":material/school:"):

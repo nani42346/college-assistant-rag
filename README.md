@@ -23,6 +23,26 @@ all wrapped in a red & black **Streamlit** web app.
 |---|---|---|
 | ![Documents](docs/screenshots/06_documents.png) | ![Insights](docs/screenshots/07_insights.png) | ![Settings](docs/screenshots/08_settings.png) |
 
+### 🆕 Smart question suggestions
+| Fresh chat — 6 suggested questions | After asking — remaining suggestions stay pinned on top |
+|---|---|
+| ![Suggestions start](docs/screenshots/09_suggestions_start.png) | ![Suggestions after answer](docs/screenshots/10_suggestions_after_answer.png) |
+
+## 🆕 What's new
+- **Suggested questions that actually work** — replaced questions the document can't answer
+  (grading, malpractice) with six that it can: attendance, exam policy, credit requirements,
+  students below 75% attendance, hall-ticket eligibility, and a summary.
+- **Suggestions stay on top** — after you ask one, the rest stay pinned under *Clear chat / Export*
+  as a "Try asking" row; questions you've already asked (clicked or typed) drop out.
+- **Clear chat** resets to the full suggestion list; **Export** is disabled when the chat is empty.
+- **New sample document** — `Student_Conversations.pdf`: two pages of everyday student chats
+  (greetings, group study, new-student help, college fest, exam day, hostel life) to upload on
+  the *Documents* page and test retrieval. Try asking:
+  - *What are the library timings?* → 8 AM–8 PM weekdays, 9 AM–1 PM Saturdays
+  - *How do I get a student ID card?* → admin office, 2 photos + admission receipt, 2 working days
+  - *When does the hostel gate close?* → 9:30 PM
+  - *Are mobile phones allowed in the exam hall?* → No
+
 ## Features
 - 🏠 **Intro page** with features and a "how it works" walkthrough
 - 💬 **Chat Assistant** — streaming answers with page-level source citations and follow-up memory
@@ -44,6 +64,7 @@ all wrapped in a red & black **Streamlit** web app.
 | `rag_engine.py` | PDF loading, chunking, embeddings, FAISS search, Gemini generation |
 | `app.py` | Original command-line RAG script |
 | `College_Regulations_and_Student_Data.pdf` | Sample (fictional) college regulations document |
+| `Student_Conversations.pdf` | Sample (fictional) student conversations for testing uploads |
 | `.streamlit/config.toml` | Theme configuration |
 
 ## Setup
